@@ -1,4 +1,4 @@
-.PHONY: install install-global format lint test audit ci clean release publish
+.PHONY: install install-global format lint test audit audit-strict ci clean release publish
 
 install:
 	npm install
@@ -16,19 +16,17 @@ lint:
 test:
 	npm test
 
-# Fails when npm audit finds vulnerabilities. Intentionally not part of the
-# push/merge gate (see ci below): several findings are currently unfixable
-# transitive issues bundled inside node-red's own npm client (currently glob,
-# minimatch, promzard and tar) and require patched upstream releases. Run standalone or via
-# .github/workflows/audit.yml to get a real, visible red signal without
-# blocking pushes or merges on something we can't fix ourselves.
+# Policy audit prints the full report and fails on unapproved, changed or
+# expired findings. Only explicitly listed advisories in npm's bundled
+# dependencies are temporarily accepted (see scripts/audit-exceptions.json).
 audit:
+	npm run audit:policy
+
+# Unfiltered audit remains available for anyone who needs a zero-findings gate.
+audit-strict:
 	npm audit
 
-# audit is intentionally best-effort here (leading '-'): format/lint/test
-# must pass to push or merge, but a failing audit must not block either.
-ci: format lint test
-	-$(MAKE) audit
+ci: format lint test audit
 
 clean:
 	rm -rf node_modules
