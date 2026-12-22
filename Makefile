@@ -18,8 +18,8 @@ test:
 
 # Fails when npm audit finds vulnerabilities. Intentionally not part of the
 # push/merge gate (see ci below): several findings are currently unfixable
-# transitive issues bundled inside node-red's own npm client (jsonata/tar/
-# undici) and require an upstream node-red release. Run standalone or via
+# transitive issues bundled inside node-red's own npm client (currently glob,
+# minimatch, promzard and tar) and require patched upstream releases. Run standalone or via
 # .github/workflows/audit.yml to get a real, visible red signal without
 # blocking pushes or merges on something we can't fix ourselves.
 audit:
