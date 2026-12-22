@@ -46,7 +46,7 @@
   },
   "dependencies": {
     "commander": "^15.0.0",
-    "node-red": "5.0.10"
+    "node-red": "5.0.12"
   },
   "overrides": {
     "qs": "6.17.2",
@@ -54,7 +54,8 @@
     "ws": "7.5.14",
     "undici": "6.29.1",
     "tar": "8.1.8",
-    "semver": "7.8.6"
+    "semver": "7.8.6",
+    "parse5": "8.1.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
