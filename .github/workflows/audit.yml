@@ -3,6 +3,7 @@ name: Audit
 on:
   push:
     branches: [main]
+  pull_request:
   schedule:
     # Weekly, Monday 06:00 UTC. Re-checks known vulnerabilities even
     # without a push to main.

@@ -14,7 +14,7 @@ src/                 Host-side link-call adapter (library API)
 test/unit/           Fast tests against a fake Node-RED runtime
 test/integration/    Adapter tests against a real embedded runtime
 test/fixtures/       Example Node-RED flow used as a test asset
-.github/workflows/   CI (Checks: Format, Lint, Tests)
+.github/workflows/   CI (Checks: Format, Lint, Tests; Audit)
 .githooks/           pre-push hook running make ci
 ```
 
@@ -25,7 +25,9 @@ test/fixtures/       Example Node-RED flow used as a test asset
 - `make format` — check formatting (prettier --check)
 - `make lint` — lint (eslint)
 - `make test` — run the test suite (node --test)
-- `make ci` — format + lint + test (same as CI and the pre-push hook)
+- `make audit` — policy audit; fails on new, changed or expired findings
+- `make audit-strict` — unfiltered npm audit
+- `make ci` — format + lint + test + policy audit (same as CI and the pre-push hook)
 - `make clean` — remove node_modules
 - `make release bump=patch|minor|major` — bump the version, tag, push, and create a GitHub release
 

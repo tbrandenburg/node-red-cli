@@ -17,7 +17,8 @@
     "lint": "eslint .",
     "format": "prettier --check .",
     "format:write": "prettier --write .",
-    "prepublishOnly": "make ci"
+    "prepublishOnly": "make ci",
+    "audit:policy": "node scripts/audit.js"
   },
   "publishConfig": {
     "access": "public"
